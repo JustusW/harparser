@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 (2026-12-02)
+
+- README: the "equivalent to" examples now unwrap the `{"log": ...}` object (`loads(...)["log"]`), so they work on real browser HAR files.
+- First release through the GitHub trusted-publishing workflow.
+
 ## 0.5.0 (2026-12-02)
 
 Works on Python 3.10 to 3.15. Changes compared with 0.4.1.

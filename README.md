@@ -33,7 +33,7 @@ This call is equivalent to:
 
     from harparser import HAR
     from json import loads
-    my_har = HAR.log(loads(<JSON_STRING>))
+    my_har = HAR.log(loads(<JSON_STRING>)["log"])
 
 Every HAR class is implementing collections.abc.MutableMapping thus can be cast to dict easily:
 
@@ -53,7 +53,7 @@ This call is equivalent to:
     from harparser import HAR
     from zlib import decompress
     from json import loads
-    my_har = HAR.log(loads(decompress(<COMPRESSED_JSON_BYTES>)))
+    my_har = HAR.log(loads(decompress(<COMPRESSED_JSON_BYTES>))["log"])
 
 All HAR classes are accessible via their key as defined in the official spec for HAR 1.2. You can access them either as dict like keys or as attributes of HAR. The following methods of access are yielding identical classes:
 

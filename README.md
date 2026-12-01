@@ -1,5 +1,5 @@
-harparse
-========
+harparser
+=========
 
 This is yet another python HAR Parser utility. However unlike its contemporaries it uses a recursive strategy in order to provide an abstract yet easy to understand and adapt handle on the HAR format in python.
 
@@ -19,12 +19,15 @@ or
 
     pip install harparser
 
+harparser needs Python 3.10 or newer and has no dependencies. It ships type hints (`py.typed`).
+
 Usage
 =====
 If you just want to read and write HARs usage is simple:
 
     from harparser import HAR
-    my_har = HAR.log().json(<JSON_STRING>)
+    my_har = HAR.log()
+    my_har.json(<JSON_STRING>)
 
 This call is equivalent to:
 
@@ -37,17 +40,20 @@ Every HAR class is implementing collections.abc.MutableMapping thus can be cast 
     dict(my_har)
     my_har.__dict__
 
-The library harparse provides convenience methods for loading HAR from json strings and compressed json strings.
+Number fields (times, sizes, counts) keep their type: ints stay ints, floats stay floats (`5.0` stays `5.0`), numeric strings are parsed (`"12"` -> `12`, `"1.5"` -> `1.5`), and NaN or infinity raise `ValueError`. JSON `null` is kept as `None`.
+
+The library harparser provides convenience methods for loading HAR from json strings and compressed json strings.
 
     from harparser import HAR
-    my_har = HAR.log().decompress(<COMPRESSED_JSON_STRING>)
+    my_har = HAR.log()
+    my_har.decompress(<COMPRESSED_JSON_BYTES>)
 
 This call is equivalent to:
 
     from harparser import HAR
     from zlib import decompress
     from json import loads
-    my_har = HAR.log(loads(decompress(<COMPRESSED_JSON_STRING>)))
+    my_har = HAR.log(loads(decompress(<COMPRESSED_JSON_BYTES>)))
 
 All HAR classes are accessible via their key as defined in the official spec for HAR 1.2. You can access them either as dict like keys or as attributes of HAR. The following methods of access are yielding identical classes:
 
@@ -77,7 +83,7 @@ Advanced Usage
 ==============
 Internally HAR is only an instance of the private class `_HAR`. The `__init__` method instantiates all keys defined in the private attribute `__map__` as classes extending HAREncodable. By default all changes to HAR will be shared globally. If you want to make changes without exposing them like that you have two options.
 
-    from harparse import _HAR
+    from harparser import _HAR
     MyHAR = _HAR()
 
 or
@@ -96,7 +102,7 @@ Simply overwriting the keys of the `_HAR` instance will change the behaviour of 
     
     MyHAR.pageTimings = HARpageTimings
 
-You are encouraged to use this behaviour extensively: Be it ORM, input validation, input or output mapping whatever special behaviour you want, harparse is compatible.
+You are encouraged to use this behaviour extensively: Be it ORM, input validation, input or output mapping whatever special behaviour you want, harparser is compatible.
 
 Finally
 =======

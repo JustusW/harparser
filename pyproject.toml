@@ -1,16 +1,48 @@
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
 [project]
 name = "harparser"
-version = "0.4.1"
+version = "0.5.0"
 description = "Python HAR Parser Utility"
-readme = {file = "README", content-type = "text/markdown"}
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 authors = [{name = "Justus Wingert", email = "wingert@kw-it.info"}]
+keywords = ["har", "http archive", "parser"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Homepage = "https://github.com/JustusW/harparser"
+Changelog = "https://github.com/JustusW/harparser/blob/master/CHANGELOG.md"
+Issues = "https://github.com/JustusW/harparser/issues"
 
-[tool.setuptools]
-py-modules = ["harparser"]
+[dependency-groups]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".github"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+
+[tool.mypy]
+files = ["harparser"]
+strict = true

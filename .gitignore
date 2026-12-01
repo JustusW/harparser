@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+# harparser is a library with no runtime dependencies: no lock file is committed.
+uv.lock

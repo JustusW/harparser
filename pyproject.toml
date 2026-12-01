@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "harparser"
-version = "0.4"
+version = "0.4.1"
 description = "Python HAR Parser Utility"
 readme = {file = "README", content-type = "text/markdown"}
 authors = [{name = "Justus Wingert", email = "wingert@kw-it.info"}]
